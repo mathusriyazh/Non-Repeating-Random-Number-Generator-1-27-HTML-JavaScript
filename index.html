@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Non-Repeating Random Number</title>
+</head>
+<body>
+
+<h2>Enter any number</h2>
+
+<input type="number" id="inputBox" placeholder="Type here">
+<button onclick="getNextNumber()">Submit</button>
+
+<h3>Random Number (No Repeat): <span id="result">-</span></h3>
+
+<script>
+// Create array from 1 to 27
+let numbers = [];
+for (let i = 1; i <= 27; i++) {
+    numbers.push(i);
+}
+
+// Shuffle function (Fisher-Yates)
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+// Shuffle once at start
+shuffle(numbers);
+
+function getNextNumber() {
+    let input = document.getElementById("inputBox").value;
+
+    if (input === "") {
+        alert("Please enter a number first!");
+        return;
+    }
+
+    if (numbers.length === 0) {
+        document.getElementById("result").innerText = "All numbers used!";
+        return;
+    }
+
+    // Get next non-repeating number
+    let num = numbers.pop();
+
+    // Display result
+    document.getElementById("result").innerText = num;
+}
+</script>
+
+</body>
+</html>
